@@ -14,8 +14,10 @@ import { fixturePolicy } from './scripts/original-fixture-data.js';
 import { startFixtureServer } from './fixture-server.js';
 import {
   expectLocation,
+  expectMobileMenuItem,
   expectOverviewLinks,
   expectSearchResults,
+  expectOverviewSection,
 } from './scripts/page-assertions.js';
 import {
   OriginalFixture,
@@ -206,6 +208,8 @@ const updateFixture = defineNode<typeof updateInput, void, Context>({
 const locationInput = z.strictObject({
   path: z.string().startsWith('/'),
   heading: z.string().min(1),
+  hash: z.string().startsWith('#').optional(),
+  headingLevel: z.number().int().min(1).max(6).optional(),
 });
 const location = defineNode<typeof locationInput, void, Context>({
   name: 'app.expectLocation',
@@ -215,6 +219,20 @@ const location = defineNode<typeof locationInput, void, Context>({
   async execute({ context, input }) {
     if (!context.page) throw new Error('Call app.open first');
     await expectLocation(context.page, input);
+  },
+});
+const mobileMenuInput = z.strictObject({
+  item: z.string().min(1),
+  parents: z.array(z.string().min(1)).optional(),
+});
+const mobileMenuItem = defineNode<typeof mobileMenuInput, void, Context>({
+  name: 'nav.expectMobileMenuItem',
+  description:
+    'Verify an item in the open mobile menu and its expanded parent groups without operating the UI.',
+  inputSchema: mobileMenuInput,
+  async execute({ context, input }) {
+    if (!context.page) throw new Error('Call app.open first');
+    await expectMobileMenuItem(context.page, input);
   },
 });
 const searchInput = z.strictObject({
@@ -247,6 +265,22 @@ const overviewLinks = defineNode<typeof overviewLinksInput, void, Context>({
     await expectOverviewLinks(context.page, input.labels);
   },
 });
+const overviewSectionInput = z.strictObject({
+  group: z.string().min(1),
+  item: z.string().min(1),
+  link: z.string().min(1),
+  href: z.string().startsWith('/'),
+});
+const overviewSection = defineNode<typeof overviewSectionInput, void, Context>({
+  name: 'overview.expectSection',
+  description:
+    'Verify an overview group, its article entry, and the exact anchor destination without operating the UI.',
+  inputSchema: overviewSectionInput,
+  async execute({ context, input }) {
+    if (!context.page) throw new Error('Call app.open first');
+    await expectOverviewSection(context.page, input);
+  },
+});
 export default defineTestProject<Context, ProjectContext>({
   test: {
     maxConcurrentProjects: 1,
@@ -275,8 +309,10 @@ export default defineTestProject<Context, ProjectContext>({
     open,
     updateFixture,
     location,
+    mobileMenuItem,
     searchResults,
     overviewLinks,
+    overviewSection,
     ...createMidsceneNodes<Context>({
       agentClass: PlaywrightAgent,
       getAgent({ context }) {

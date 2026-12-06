@@ -1,6 +1,6 @@
 {
   "name": "@rspress/plugin-llms",
-  "version": "2.1.1",
+  "version": "2.1.6",
   "description": "A plugin for rspress to generate llms.txt, llms-full.txt, md files to let llm understand your website.",
   "bugs": "https://github.com/web-infra-dev/rspress/issues",
   "repository": {
@@ -9,16 +9,11 @@
     "directory": "packages/plugin-llm"
   },
   "license": "MIT",
+  "sideEffects": false,
   "type": "module",
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
-    },
-    "./runtime": {
-      "types": "./dist/runtime/index.d.ts",
-      "default": "./dist/runtime/index.js"
-    }
+    ".": "./dist/index.js",
+    "./runtime": "./dist/runtime/index.js"
   },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
@@ -40,14 +35,14 @@
     "unist-util-visit": "^5.1.0"
   },
   "devDependencies": {
-    "@microsoft/api-extractor": "^7.60.1",
-    "@rsbuild/core": "^2.2.14",
+    "@microsoft/api-extractor": "^7.60.2",
+    "@rsbuild/core": "^2.3.7",
     "@rsbuild/plugin-react": "~2.1.1",
     "@rspress/config": "workspace:*",
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
     "@types/node": "^22.8.1",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "react": "^19.3.1",
     "rsbuild-plugin-publint": "^1.0.0",
     "typescript": "^6.0.3",

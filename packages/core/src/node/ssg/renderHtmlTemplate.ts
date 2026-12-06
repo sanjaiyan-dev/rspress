@@ -8,6 +8,7 @@ import {
   RSPRESS_VERSION,
 } from '../constants';
 import type { RouteChunkAssetsManifest } from '../route/routeChunkAssets';
+import { renderLocalePage } from '../localeRedirect';
 import { createError } from '../utils';
 import type { AlternateLink } from './alternateLinks';
 import { routePath2HtmlFileName } from './htmlFile';
@@ -53,7 +54,11 @@ export async function renderHtmlTemplate(
     await renderConfigHead(head, route),
     alternateLinkTags,
   ].join('');
-  const replacedHtmlTemplate = htmlTemplate
+  const replacedHtmlTemplate = renderLocalePage(
+    htmlTemplate,
+    route.lang,
+    alternateLinks,
+  )
     // Don't use `string` as second param
     // To avoid some special characters transformed to the marker, such as `$&`, etc.
     .replace(APP_HTML_MARKER, () => appHtml)
@@ -83,7 +88,19 @@ function renderRoutePreloadLinks(
               asset,
             )
           : `${manifest.assetPrefix}${asset}`;
-      return `<link rel="preload" href="${escapeHtmlAttribute(href)}" as="script">`;
+      const rel = manifest.isModule ? 'modulepreload' : 'preload';
+      const as = manifest.isModule ? '' : ' as="script"';
+      // Classic chunk loading only sets anonymous CORS for cross-origin URLs.
+      // Module requests always use CORS, including same-origin module preloads.
+      const crossOrigin = manifest.crossOriginLoading;
+      const crossorigin =
+        crossOrigin &&
+        (manifest.isModule ||
+          crossOrigin === 'use-credentials' ||
+          /^(?:[a-z][a-z\d+.-]*:)?\/\//i.test(href))
+          ? ` crossorigin="${crossOrigin}"`
+          : '';
+      return `<link rel="${rel}" href="${escapeHtmlAttribute(href)}"${as}${crossorigin}>`;
     })
     .join('');
 }

@@ -1,6 +1,6 @@
 {
   "name": "@rspress/plugin-preview",
-  "version": "2.1.1",
+  "version": "2.1.6",
   "description": "A plugin for rspress to preview the code block in markdown/mdx file.",
   "bugs": "https://github.com/web-infra-dev/rspress/issues",
   "repository": {
@@ -28,7 +28,7 @@
     "reset": "rimraf ./**/node_modules"
   },
   "dependencies": {
-    "@rsbuild/core": "^2.2.14",
+    "@rsbuild/core": "^2.3.7",
     "@rsbuild/plugin-react": "~2.1.1",
     "picocolors": "^1.1.1",
     "qrcode.react": "^4.2.0"
@@ -36,9 +36,9 @@
   "devDependencies": {
     "@types/mdast": "^4.0.4",
     "@types/node": "^22.8.1",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "mdast-util-mdx-jsx": "^3.2.1",
+    "mdast-util-mdx-jsx": "^3.2.2",
     "mdast-util-mdxjs-esm": "^2.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

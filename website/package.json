@@ -9,8 +9,8 @@
     "preview": "rspress preview"
   },
   "devDependencies": {
-    "@rsbuild/plugin-sass": "~2.0.1",
-    "@rsdoctor/core": "2.0.0",
+    "@rsbuild/plugin-sass": "~2.1.0",
+    "@rsdoctor/core": "2.0.4",
     "@rspress/core": "workspace:*",
     "@rspress/plugin-algolia": "workspace:*",
     "@rspress/plugin-llms": "workspace:*",
@@ -18,7 +18,8 @@
     "@rspress/plugin-preview": "workspace:*",
     "@rspress/plugin-twoslash": "workspace:*",
     "@rstack-dev/doc-ui": "^1.14.8",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "rsbuild-plugin-google-analytics": "^1.1.0",

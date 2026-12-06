@@ -12,6 +12,9 @@ import { pluginGoogleAnalytics } from 'rsbuild-plugin-google-analytics';
 import { pluginOpenGraph } from 'rsbuild-plugin-open-graph';
 import pluginFileTree from 'rspress-plugin-file-tree';
 import pluginOg from 'rspress-plugin-og';
+import { imageSizes } from './imageSizes';
+import { pluginThemePreview } from './theme/presets/build/pluginThemePreview';
+import minimalMeta from './themes/minimal/meta';
 
 // import { pluginFontOpenSans } from 'rspress-plugin-font-open-sans';
 
@@ -59,6 +62,9 @@ export default defineConfig({
     },
   ],
   markdown: {
+    image: {
+      addDimensions: { sizes: imageSizes },
+    },
     shiki: {
       // "markdown" and "mdx" can contain any language, so it does not support lazy loading for now
       // @see https://github.com/shikijs/shiki/issues/853#issuecomment-2507237577
@@ -132,6 +138,9 @@ export default defineConfig({
     }),
   ],
   builderConfig: {
+    output: {
+      module: true,
+    },
     splitChunks: {
       cacheGroups: {
         // Avoid duplicating the global FileTree component in route chunks.
@@ -145,6 +154,12 @@ export default defineConfig({
     },
     plugins: [
       pluginSass(),
+      pluginThemePreview([
+        {
+          id: minimalMeta.id,
+          directory: path.join(import.meta.dirname, 'themes/minimal'),
+        },
+      ]),
       pluginGoogleAnalytics({ id: 'G-66B2Z6KG0J', scriptLoading: 'defer' }),
       pluginOpenGraph({
         url: siteOrigin,

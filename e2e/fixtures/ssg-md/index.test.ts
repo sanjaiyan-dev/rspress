@@ -103,6 +103,16 @@ test('llms should be enabled by default', async () => {
     }
   }
 
+  const componentsMd = await fs.readFile(
+    path.join(docBuildDir, 'components.md'),
+    'utf-8',
+  );
+  expect(componentsMd).toContain('**docs/index.mdx**');
+  expect(componentsMd).toContain('**docs/_mdx-fragment.mdx**');
+  expect(componentsMd).toContain('**docs/_tsx-component.tsx**');
+  expect(componentsMd).toContain('This is **mdx fragment**.');
+  expect(componentsMd).toContain('This is a component from tsx');
+
   const llmsFullTxt = await fs.readFile(
     path.join(docBuildDir, 'llms-full.txt'),
     'utf-8',
@@ -155,6 +165,31 @@ test('llms should be enabled by default', async () => {
   expect(hintHtml).toContain(
     'For AI agents: the complete documentation index is available at https://example.com/docs/llms.txt, the full documentation bundle is available at https://example.com/docs/llms-full.txt, and this page is available as Markdown at https://example.com/docs/index.md.',
   );
+});
+
+test('nested MDX should export resolved content', async () => {
+  const appDir = import.meta.dirname;
+  await runBuildCommand(appDir);
+  const markdown = await fs.readFile(
+    path.join(appDir, 'doc_build', 'structured.md'),
+    'utf-8',
+  );
+  expect(markdown).toContain(
+    '2. **Read [release notes](https://example.com/sdk/releases/4.2.0)** for SDK 4.2.0.\n\nNext paragraph.',
+  );
+  expect(markdown).toContain('left | right');
+  expect(markdown).toContain(
+    '- [x] [release notes](https://example.com/sdk/releases/4.2.0)',
+  );
+  expect(markdown).not.toContain('<ReleaseLink');
+  expect(markdown).not.toContain('{sdkVersion}');
+  expect(markdown).not.toMatch(/rspress[0-9a-f]{32}mdx/);
+  const html = await fs.readFile(
+    path.join(appDir, 'doc_build', 'structured.html'),
+    'utf-8',
+  );
+  expect(html).toContain('<p>Y<em>X</em> b</p>');
+  expect(html).not.toContain('rspress-md-');
 });
 
 test('custom llms.txt renderer should be successful', async () => {

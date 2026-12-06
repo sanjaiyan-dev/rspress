@@ -7,9 +7,15 @@ export { Callout, type CalloutProps } from './components/Callout/index';
 export {
   CdnTabs,
   type CdnName,
+  type CdnProvider,
   type CdnTabsProps,
 } from './components/CdnTabs/index';
-export { CodeBlock, type CodeBlockProps } from './components/CodeBlock/index';
+export {
+  CodeBlock,
+  type CodeBlockProps,
+  type CodeBlockTitleIcon,
+  type CodeBlockTitleIconItem,
+} from './components/CodeBlock/index';
 export {
   CodeBlockRuntime,
   type CodeBlockRuntimeProps,
